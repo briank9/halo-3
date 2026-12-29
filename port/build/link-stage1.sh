@@ -7,7 +7,8 @@
 # Duplicate definitions are allowed for now (the Xbox build places by address).
 # Work files: BUILD_DIR/stage1/.
 set -euo pipefail
-target=$1 build=$(cd "$2" && pwd) retail=${3:-} arch=${4:-i686}
+target=$1 build=$(cd "$2" && pwd) retail=${3:-none} arch=${4:-i686}
+[ "$retail" = none ] && retail=
 port=$(cd "$(dirname "$0")/.." && pwd)
 out=$build/stage1
 mkdir -p "$out"

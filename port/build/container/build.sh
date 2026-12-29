@@ -713,8 +713,14 @@ EOF
         > "$WIN_STAGE/portable.txt"
       chmod 0644 "$WIN_STAGE/portable.txt"
       touch -h -d "@$SOURCE_DATE_EPOCH" "$WIN_STAGE/portable.txt"
+      # 0-byte compatibility marker for pre-v0.14.0 portable updaters, which require
+      # bin\halo3.exe to exist in the ZIP before swapping in the unified Halo3.exe.
+      # Halo3.exe deletes obsolete bin\*.exe on first launch via updater_win_finish_migration.
+      : > "$WIN_STAGE/bin/halo3.exe"
+      chmod 0644 "$WIN_STAGE/bin/halo3.exe"
+      touch -h -d "@$SOURCE_DATE_EPOCH" "$WIN_STAGE/bin/halo3.exe"
       (cd "$WIN_STAGE" && find . -type f -printf "%P\n" | LC_ALL=C sort | zip -9 -X -q "$tmp_zip" -@)
-      rm -f "$WIN_STAGE/portable.txt"
+      rm -f "$WIN_STAGE/portable.txt" "$WIN_STAGE/bin/halo3.exe"
       cp "$tmp_zip" "$out_zip"
       touch -d "@$SOURCE_DATE_EPOCH" "$out_zip"
       unzip -tq "$out_zip"

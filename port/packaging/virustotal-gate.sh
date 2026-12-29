@@ -151,7 +151,7 @@ for f in "${files[@]}"; do
     mkdir -p "$uz_dir"
     unzip -q -o "$f" '*.exe' -d "$uz_dir" || true
     while IFS= read -r exe; do
-      [[ -f $exe ]] || continue
+      [[ -s $exe ]] || continue
       rel=${exe#"$uz_dir/"}
       scan_paths+=("$exe")
       scan_labels+=("$(basename "$f")::$rel")

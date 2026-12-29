@@ -65,6 +65,10 @@ endif()
 set(HALO3_SDK_HEADERS "${HALO3_PORT}/sdk/xbox-api/include" CACHE PATH "Clean-room Xbox 360 SDK headers")
 set(HALO3_RETAIL_PE "" CACHE FILEPATH
   "Optional retail default.pe (only needed if unimplemented data stubs exist)")
+set(halo3_retail_pe_arg "${HALO3_RETAIL_PE}")
+if(NOT halo3_retail_pe_arg)
+  set(halo3_retail_pe_arg "none")
+endif()
 if(NOT EXISTS "${HALO3_SDK_HEADERS}/xtl.h")
   message(FATAL_ERROR "clean-room SDK headers not found under ${HALO3_SDK_HEADERS}")
 endif()
@@ -471,7 +475,7 @@ if(HALO3_PORT_TARGET STREQUAL "android")
   endforeach()
   file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/android-objects.txt" CONTENT "${halo3_object_list}")
   add_custom_target(halo3 ALL
-    COMMAND "${HALO3_PORT}/build/link-stage1.sh" android "${CMAKE_BINARY_DIR}" "${HALO3_RETAIL_PE}" aarch64
+    COMMAND "${HALO3_PORT}/build/link-stage1.sh" android "${CMAKE_BINARY_DIR}" "${halo3_retail_pe_arg}" aarch64
       "${CMAKE_CXX_COMPILER}" "${CMAKE_CXX_COMPILER_TARGET}" "${CMAKE_SYSROOT}"
     BYPRODUCTS "${CMAKE_BINARY_DIR}/libhalo3.so"
     DEPENDS halo3_game halo3_runtime halo3_data halo3_gpu halo3_sdk halo3_botnav
@@ -530,7 +534,7 @@ if(HALO3_PORT_TARGET STREQUAL "macos")
     endif()
   endforeach()
   add_custom_target(halo3 ALL
-    COMMAND "${HALO3_PORT}/build/link-stage1.sh" macos "${CMAKE_BINARY_DIR}" "${HALO3_RETAIL_PE}" aarch64
+    COMMAND "${HALO3_PORT}/build/link-stage1.sh" macos "${CMAKE_BINARY_DIR}" "${halo3_retail_pe_arg}" aarch64
       "${CMAKE_C_COMPILER}" "${CMAKE_OSX_SYSROOT}" "${CMAKE_OSX_DEPLOYMENT_TARGET}"
       "$<TARGET_FILE:spirv-cross-msl>" "$<TARGET_FILE:spirv-cross-glsl>" "$<TARGET_FILE:spirv-cross-core>"
       "${tls_dir}/libssl.a" "${tls_dir}/libcrypto.a"
@@ -588,7 +592,7 @@ endif()
 file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/compiled-objects.txt"
   CONTENT "$<JOIN:$<TARGET_OBJECTS:halo3_game>;$<TARGET_OBJECTS:halo3_runtime>;$<TARGET_OBJECTS:halo3_data>;$<TARGET_OBJECTS:halo3_gpu>;$<TARGET_OBJECTS:halo3_sdk>,\n>\n")
 add_custom_target(halo3 ALL
-  COMMAND "${HALO3_PORT}/build/link-stage1.sh" "${HALO3_PORT_TARGET}" "${CMAKE_BINARY_DIR}" "${HALO3_RETAIL_PE}" "${HALO3_PORT_ARCH}"
+  COMMAND "${HALO3_PORT}/build/link-stage1.sh" "${HALO3_PORT_TARGET}" "${CMAKE_BINARY_DIR}" "${halo3_retail_pe_arg}" "${HALO3_PORT_ARCH}"
   DEPENDS halo3_game halo3_runtime halo3_data halo3_gpu halo3_sdk $<TARGET_NAME_IF_EXISTS:halo3_launcher>
   USES_TERMINAL
   COMMENT "stage-1 link with generated stubs")
