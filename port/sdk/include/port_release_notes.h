@@ -1,0 +1,16 @@
+// Single source of truth for the current PC release version and its launch MOTD popup card.
+// Leave the first heading empty for a hotfix without a launch popup.
+#pragma once
+
+#define PORT_RELEASE_VERSION "v0.13.6"
+#define PORT_RELEASE_MOTD_HEADER "HALO 3 UPDATED"
+#define PORT_RELEASE_MOTD_SUBTITLE "TITLE UPDATE " PORT_RELEASE_VERSION
+
+typedef struct {
+    const char *heading;
+    const char *detail;
+} port_release_note_item;
+
+static const port_release_note_item k_port_release_notes[] = {
+    { "", "" },
+};

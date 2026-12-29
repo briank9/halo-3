@@ -1,0 +1,17 @@
+# Build outputs, caches, and local runtime/proprietary inputs
+/build/
+/build-pc/
+/tmp/
+/local/
+/play/
+/disc/
+/reports/
+/runs/
+live_account*.json
+*.map
+!port/sdk/runtime/*.map
+*.xex
+*.pe
+*.o
+*.obj
+*.log
